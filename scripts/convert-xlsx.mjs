@@ -50,7 +50,7 @@ const buckets = [
   { label: '150 - 199', min: 150, max: 199 },
   { label: '200 - 249', min: 200, max: 249 },
   { label: '250 - 299', min: 250, max: 299 },
-  { label: '300 - 315', min: 300, max: 315 },
+  { label: '300 - 320', min: 300, max: 320 },
 ];
 
 const distribution = buckets.map((b) => ({

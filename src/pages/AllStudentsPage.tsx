@@ -59,7 +59,7 @@ export default function AllStudentsPage() {
 
   return (
     <div className="space-y-4">
-      <h2 className="text-2xl font-bold text-slate-900">جميع الطلاب</h2>
+      <h2 className="text-xl md:text-2xl font-bold text-slate-900">جميع الطلاب</h2>
 
       <div className="flex flex-wrap gap-3 items-center">
         <input
@@ -92,37 +92,37 @@ export default function AllStudentsPage() {
       </p>
 
       <div className="overflow-x-auto bg-white rounded-xl shadow-sm border border-slate-200">
-        <table className="w-full text-sm">
+        <table className="w-full text-xs md:text-sm">
           <thead>
             <tr className="border-b border-slate-200 bg-slate-50">
               <th
-                className="py-3 px-4 text-right font-semibold text-slate-600 cursor-pointer hover:text-primary select-none"
+                className="py-3 px-2 md:px-4 text-right font-semibold text-slate-600 cursor-pointer hover:text-primary select-none"
                 onClick={() => toggleSort('seat')}
               >
                 رقم الجلوس{sortIcon('seat')}
               </th>
               <th
-                className="py-3 px-4 text-right font-semibold text-slate-600 cursor-pointer hover:text-primary select-none"
+                className="py-3 px-2 md:px-4 text-right font-semibold text-slate-600 cursor-pointer hover:text-primary select-none"
                 onClick={() => toggleSort('name')}
               >
                 الاسم{sortIcon('name')}
               </th>
               <th
-                className="py-3 px-4 text-right font-semibold text-slate-600 cursor-pointer hover:text-primary select-none"
+                className="py-3 px-2 md:px-4 text-right font-semibold text-slate-600 cursor-pointer hover:text-primary select-none"
                 onClick={() => toggleSort('degree')}
               >
                 الدرجة{sortIcon('degree')}
               </th>
-              <th className="py-3 px-4 text-right font-semibold text-slate-600">الحالة</th>
+              <th className="py-3 px-2 md:px-4 text-right font-semibold text-slate-600">الحالة</th>
             </tr>
           </thead>
           <tbody>
             {pageData.map((s) => (
               <tr key={s.seat} className="border-b border-slate-100 hover:bg-slate-50">
-                <td className="py-2.5 px-4 font-mono text-slate-600">{s.seat}</td>
-                <td className="py-2.5 px-4 font-semibold text-slate-900">{s.name}</td>
-                <td className="py-2.5 px-4 font-bold text-primary">{s.degree}</td>
-                <td className="py-2.5 px-4">
+                <td className="py-2.5 px-2 md:px-4 font-mono text-slate-600">{s.seat}</td>
+                <td className="py-2.5 px-2 md:px-4 font-semibold text-slate-900 truncate max-w-[160px] md:max-w-none">{s.name}</td>
+                <td className="py-2.5 px-2 md:px-4 font-bold text-primary">{s.degree} <span className="text-xs md:text-sm font-normal text-slate-500">({(s.degree / 320 * 100).toFixed(1)}%)</span></td>
+                <td className="py-2.5 px-2 md:px-4">
                   <StatusBadge status={s.status} />
                 </td>
               </tr>
@@ -140,7 +140,7 @@ export default function AllStudentsPage() {
           >
             السابق
           </button>
-          {Array.from({ length: Math.min(7, totalPages) }, (_, i) => {
+          {Array.from({ length: Math.min(5, totalPages) }, (_, i) => {
             let pageNum: number;
             if (totalPages <= 7) {
               pageNum = i + 1;
@@ -155,7 +155,7 @@ export default function AllStudentsPage() {
               <button
                 key={pageNum}
                 onClick={() => setPage(pageNum)}
-                className={`px-3 py-1.5 rounded-lg text-sm border ${
+                className={`px-2 md:px-3 py-1.5 rounded-lg text-sm border ${
                   page === pageNum
                     ? 'bg-primary text-white border-primary'
                     : 'border-slate-200 hover:bg-slate-50'

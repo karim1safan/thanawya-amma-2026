@@ -21,6 +21,7 @@ export default function StudentCard({ student }: { student: Student }) {
         </div>
         <div className="text-left shrink-0">
           <p className="text-2xl font-bold text-primary">{student.degree}</p>
+          <p className="text-sm font-semibold text-primary-light">{(student.degree / 320 * 100).toFixed(1)}%</p>
           <p className="text-xs text-slate-400">درجة</p>
         </div>
       </div>

@@ -13,11 +13,25 @@
 
 html {
   direction: rtl;
-  font-family: 'Segoe UI', Tahoma, 'Noto Sans Arabic', sans-serif;
+  font-family: 'Readex Pro', 'Noto Sans Arabic', sans-serif;
 }
 
 body {
   @apply bg-slate-50 text-slate-900 min-h-screen;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Prevent text selection on interactive elements for better mobile UX */
+button, a, th {
+  -webkit-touch-callout: none;
+}
+
+/* Better scrollbar on mobile */
+@media (max-width: 768px) {
+  ::-webkit-scrollbar {
+    width: 4px;
+    height: 4px;
+  }
 }
 
 /* Custom scrollbar for RTL */

@@ -1,5 +1,6 @@
 import { useState, type FormEvent } from 'react';
 import { useNavigate } from 'react-router-dom';
+import { FiSearch } from 'react-icons/fi';
 
 export default function HomePage() {
   const [query, setQuery] = useState('');
@@ -36,9 +37,10 @@ export default function HomePage() {
           />
           <button
             type="submit"
-            className="px-8 py-3.5 bg-primary text-white rounded-xl font-bold text-lg hover:bg-primary-dark transition-colors shadow-md cursor-pointer"
+            className="px-5 md:px-8 py-3.5 bg-primary text-white rounded-xl font-bold text-lg hover:bg-primary-dark transition-colors shadow-md cursor-pointer flex items-center gap-2"
           >
-            بحث
+            <FiSearch className="w-5 h-5" />
+            <span className="hidden sm:inline">بحث</span>
           </button>
         </div>
       </form>

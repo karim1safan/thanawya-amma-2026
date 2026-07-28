@@ -1,42 +1,86 @@
-import { NavLink, Outlet } from 'react-router-dom';
+import { useState } from "react";
+import { NavLink, Outlet } from "react-router-dom";
+import { HiHome, HiChartBar, HiUserGroup, HiBars3, HiXMark } from "react-icons/hi2";
 
 const links = [
-  { to: '/', label: 'الرئيسية' },
-  { to: '/stats', label: 'الإحصائيات' },
-  { to: '/all', label: 'جميع الطلاب' },
+  { to: "/", label: "الرئيسية", icon: HiHome },
+  { to: "/stats", label: "الإحصائيات", icon: HiChartBar },
+  { to: "/all", label: "جميع الطلاب", icon: HiUserGroup },
 ];
 
 export default function Layout() {
+  const [menuOpen, setMenuOpen] = useState(false);
+
   return (
     <div className="min-h-screen flex flex-col">
       <header className="bg-primary text-white shadow-lg sticky top-0 z-50">
         <div className="max-w-6xl mx-auto px-4 py-3 flex items-center justify-between">
-          <h1 className="text-xl font-bold">نتيجة ثانوية عامة 2026</h1>
-          <nav className="flex gap-1">
+          <h1 className="text-lg md:text-xl font-bold">نتيجة ثانوية عامة 2026</h1>
+
+          {/* Desktop nav */}
+          <nav className="hidden md:flex gap-1">
             {links.map((link) => (
               <NavLink
                 key={link.to}
                 to={link.to}
-                end={link.to === '/'}
+                end={link.to === "/"}
                 className={({ isActive }) =>
-                  `px-4 py-2 rounded-lg text-sm font-semibold transition-colors ${
+                  `flex items-center gap-1.5 px-4 py-2 rounded-lg text-sm font-semibold transition-colors ${
                     isActive
-                      ? 'bg-white/20 text-white'
-                      : 'text-white/80 hover:bg-white/10 hover:text-white'
+                      ? "bg-white/20 text-white"
+                      : "text-white/80 hover:bg-white/10 hover:text-white"
                   }`
                 }
               >
+                <link.icon className="w-4 h-4" />
                 {link.label}
               </NavLink>
             ))}
           </nav>
+
+          {/* Mobile hamburger */}
+          <button
+            className="md:hidden p-2 rounded-lg hover:bg-white/10 transition-colors"
+            onClick={() => setMenuOpen((o) => !o)}
+            aria-label="القائمة"
+          >
+            {menuOpen ? <HiXMark className="w-6 h-6" /> : <HiBars3 className="w-6 h-6" />}
+          </button>
         </div>
+
+        {/* Mobile dropdown menu */}
+        {menuOpen && (
+          <nav className="md:hidden border-t border-white/10 px-4 pb-3">
+            {links.map((link) => (
+              <NavLink
+                key={link.to}
+                to={link.to}
+                end={link.to === "/"}
+                onClick={() => setMenuOpen(false)}
+                className={({ isActive }) =>
+                  `flex items-center gap-2 px-4 py-3 rounded-lg text-sm font-semibold transition-colors ${
+                    isActive
+                      ? "bg-white/20 text-white"
+                      : "text-white/80 hover:bg-white/10 hover:text-white"
+                  }`
+                }
+              >
+                <link.icon className="w-5 h-5" />
+                {link.label}
+              </NavLink>
+            ))}
+          </nav>
+        )}
       </header>
-      <main className="flex-1 max-w-6xl mx-auto w-full px-4 py-6">
+
+      <main className="flex-1 max-w-6xl mx-auto w-full px-4 py-4 md:py-6">
         <Outlet />
       </main>
+
       <footer className="bg-slate-800 text-slate-400 text-center py-4 text-sm">
         نتيجة ثانوية عامة 2026 - الدور الأول
+        <br />
+        <span className="text-slate-500">© كريم سعفان</span>
       </footer>
     </div>
   );
