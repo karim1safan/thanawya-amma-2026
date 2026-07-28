@@ -137,7 +137,19 @@ export default function AllStudentsPage() {
               <tr key={s.seat} className="border-b border-slate-100 hover:bg-slate-50">
                 <td className="py-2.5 px-2 md:px-4 font-mono text-slate-600">{s.seat}</td>
                 <td className="py-2.5 px-2 md:px-4 font-semibold text-slate-900 truncate max-w-[160px] md:max-w-none">{s.name}</td>
-                <td className="py-2.5 px-2 md:px-4 font-bold text-primary">{s.degree} <span className="text-xs md:text-sm font-normal text-slate-500">({(s.degree / 320 * 100).toFixed(1)}%)</span></td>
+                <td className="py-2.5 px-2 md:px-4 font-bold text-primary">
+                  {s.degree}
+                  {s.degree === 0 && s.status === 'ناجح دور أول' && (
+                    <span
+                      className="text-yellow-500 text-xs mr-1 cursor-help"
+                      title="هذه النتيجة قد تكون غير مكتملة حسب البيانات الرسمية"
+                      aria-label="تنبيه: النتيجة قد تكون غير مكتملة"
+                    >
+                      ⚠️
+                    </span>
+                  )}
+                  <span className="text-xs md:text-sm font-normal text-slate-500">({(s.degree / 320 * 100).toFixed(1)}%)</span>
+                </td>
                 <td className="py-2.5 px-2 md:px-4">
                   <StatusBadge status={s.status} />
                 </td>

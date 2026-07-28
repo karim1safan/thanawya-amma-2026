@@ -1,6 +1,12 @@
 import { useState } from "react";
 import { NavLink, Outlet } from "react-router-dom";
-import { HiHome, HiChartBar, HiUserGroup, HiBars3, HiXMark } from "react-icons/hi2";
+import {
+  HiHome,
+  HiChartBar,
+  HiUserGroup,
+  HiBars3,
+  HiXMark,
+} from "react-icons/hi2";
 import { FaLinkedinIn, FaTwitter, FaWhatsapp } from "react-icons/fa";
 
 const links = [
@@ -23,7 +29,9 @@ export default function Layout() {
 
       <header className="bg-primary text-white shadow-lg sticky top-0 z-50">
         <div className="max-w-6xl mx-auto px-4 py-3 flex items-center justify-between">
-          <h1 className="text-lg md:text-xl font-bold">نتيجة ثانوية عامة 2026</h1>
+          <h1 className="text-lg md:text-xl font-bold">
+            نتيجة ثانوية عامة 2026
+          </h1>
 
           {/* Desktop nav */}
           <nav className="hidden md:flex gap-1" aria-label="التنقل الرئيسي">
@@ -54,13 +62,21 @@ export default function Layout() {
             aria-expanded={menuOpen}
             aria-controls="mobile-menu"
           >
-            {menuOpen ? <HiXMark className="w-6 h-6" /> : <HiBars3 className="w-6 h-6" />}
+            {menuOpen ? (
+              <HiXMark className="w-6 h-6" />
+            ) : (
+              <HiBars3 className="w-6 h-6" />
+            )}
           </button>
         </div>
 
         {/* Mobile dropdown menu */}
         {menuOpen && (
-          <nav id="mobile-menu" className="md:hidden border-t border-white/10 px-4 pb-3" aria-label="التنقل الرئيسي">
+          <nav
+            id="mobile-menu"
+            className="md:hidden border-t border-white/10 px-4 pb-3"
+            aria-label="التنقل الرئيسي"
+          >
             {links.map((link) => (
               <NavLink
                 key={link.to}
@@ -83,7 +99,10 @@ export default function Layout() {
         )}
       </header>
 
-      <main id="main-content" className="flex-1 max-w-6xl mx-auto w-full px-4 py-4 md:py-6">
+      <main
+        id="main-content"
+        className="flex-1 max-w-6xl mx-auto w-full px-4 py-4 md:py-6"
+      >
         <Outlet />
       </main>
 
@@ -118,7 +137,7 @@ export default function Layout() {
             <FaWhatsapp className="w-5 h-5" />
           </a>
         </div>
-        <p className="mt-3 text-slate-500">© كريم سعفان</p>
+        <p className="mt-3 text-slate-500"> كريم سعفان ©</p>
       </footer>
     </div>
   );

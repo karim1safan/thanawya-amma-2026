@@ -20,7 +20,18 @@ export default function StudentCard({ student }: { student: Student }) {
           </p>
         </div>
         <div className="text-left shrink-0">
-          <p className="text-2xl font-bold text-primary">{student.degree}</p>
+          <div className="flex items-center gap-1.5">
+            <p className="text-2xl font-bold text-primary">{student.degree}</p>
+            {student.degree === 0 && student.status === 'ناجح دور أول' && (
+              <span
+                className="text-yellow-500 text-lg cursor-help"
+                title="هذه النتيجة قد تكون غير مكتملة حسب البيانات الرسمية"
+                aria-label="تنبيه: النتيجة قد تكون غير مكتملة"
+              >
+                ⚠️
+              </span>
+            )}
+          </div>
           <p className="text-sm font-semibold text-primary-light">{(student.degree / 320 * 100).toFixed(1)}%</p>
           <p className="text-xs text-slate-400">درجة</p>
         </div>
