@@ -1,6 +1,7 @@
 import { useState, useMemo, useEffect } from 'react';
 import { useData } from '../context/DataContext';
 import WarningTooltip from '../components/WarningTooltip';
+import { useDebounce } from '../hooks/useDebounce';
 
 const PAGE_SIZE_OPTIONS = [50, 100, 200];
 
@@ -11,6 +12,7 @@ export default function AllStudentsPage() {
   const [sortKey, setSortKey] = useState<'seat' | 'name' | 'degree'>('seat');
   const [sortDir, setSortDir] = useState<'asc' | 'desc'>('asc');
   const [filter, setFilter] = useState('');
+  const debouncedFilter = useDebounce(filter, 300);
 
   useEffect(() => {
     if (!loading && !studentsLoaded) {
@@ -20,8 +22,8 @@ export default function AllStudentsPage() {
 
   const filtered = useMemo(() => {
     let list = students;
-    if (filter.trim()) {
-      const q = filter.trim();
+    if (debouncedFilter.trim()) {
+      const q = debouncedFilter.trim();
       list = students.filter(
         (s) =>
           s.name.includes(q) ||
@@ -38,7 +40,7 @@ export default function AllStudentsPage() {
         ? String(av).localeCompare(String(bv), 'ar')
         : String(bv).localeCompare(String(av), 'ar');
     });
-  }, [students, sortKey, sortDir, filter]);
+  }, [students, sortKey, sortDir, debouncedFilter]);
 
   const totalPages = Math.ceil(filtered.length / pageSize);
   const pageData = filtered.slice((page - 1) * pageSize, page * pageSize);
@@ -58,7 +60,7 @@ export default function AllStudentsPage() {
       <div className="flex items-center justify-center min-h-[50vh]" role="status" aria-label="جاري تحميل بيانات الطلاب">
         <div className="text-center">
           <div className="w-12 h-12 border-4 border-primary border-t-transparent rounded-full animate-spin mx-auto mb-4" />
-          <p className="text-slate-500">جاري تحميل بيانات الطلاب...</p>
+          <p className="text-slate-500 dark:text-slate-400">جاري تحميل بيانات الطلاب...</p>
         </div>
       </div>
     );
@@ -69,7 +71,7 @@ export default function AllStudentsPage() {
 
   return (
     <div className="space-y-4">
-      <h2 className="text-xl md:text-2xl font-bold text-slate-900">جميع الطلاب</h2>
+      <h2 className="text-xl md:text-2xl font-bold text-slate-900 dark:text-slate-100">جميع الطلاب</h2>
 
       <div className="flex flex-wrap gap-3 items-center">
         <label htmlFor="filter-input" className="sr-only">تصفية بالاسم أو رقم الجلوس</label>
@@ -82,7 +84,7 @@ export default function AllStudentsPage() {
             setPage(1);
           }}
           placeholder="تصفية بالاسم أو رقم الجلوس..."
-          className="px-4 py-2 rounded-lg border border-slate-200 focus:border-primary focus:outline-none flex-1 min-w-[200px]"
+          className="px-4 py-2 rounded-lg border border-slate-200 dark:border-slate-600 focus:border-primary focus:outline-none flex-1 min-w-[200px] bg-white dark:bg-slate-800 dark:text-slate-100"
         />
         <label htmlFor="page-size-select" className="sr-only">عدد النتائج في كل صفحة</label>
         <select
@@ -92,7 +94,7 @@ export default function AllStudentsPage() {
             setPageSize(Number(e.target.value));
             setPage(1);
           }}
-          className="px-3 py-2 rounded-lg border border-slate-200 bg-white"
+          className="px-3 py-2 rounded-lg border border-slate-200 dark:border-slate-600 bg-white dark:bg-slate-800 dark:text-slate-100"
         >
           {PAGE_SIZE_OPTIONS.map((n) => (
             <option key={n} value={n}>{n} نتيجة</option>
@@ -100,50 +102,50 @@ export default function AllStudentsPage() {
         </select>
       </div>
 
-      <p className="text-sm text-slate-500" aria-live="polite">
+      <p className="text-sm text-slate-500 dark:text-slate-400" aria-live="polite">
         {filtered.length.toLocaleString('ar-EG')} نتيجة
-        {filter && ' (مفلترة)'}
+        {debouncedFilter && ' (مفلترة)'}
       </p>
 
-      <div className="overflow-x-auto bg-white rounded-xl shadow-sm border border-slate-200">
+      <div className="overflow-x-auto bg-white dark:bg-slate-800 rounded-xl shadow-sm border border-slate-200 dark:border-slate-700">
         <table className="w-full text-xs md:text-sm">
           <thead>
-            <tr className="border-b border-slate-200 bg-slate-50">
+            <tr className="border-b border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900">
               <th
                 scope="col"
-                className="py-3 px-2 md:px-4 text-right font-semibold text-slate-600 cursor-pointer hover:text-primary select-none"
+                className="py-3 px-2 md:px-4 text-right font-semibold text-slate-600 dark:text-slate-300 cursor-pointer hover:text-primary select-none"
                 onClick={() => toggleSort('seat')}
               >
                 رقم الجلوس{sortIcon('seat')}
               </th>
               <th
                 scope="col"
-                className="py-3 px-2 md:px-4 text-right font-semibold text-slate-600 cursor-pointer hover:text-primary select-none"
+                className="py-3 px-2 md:px-4 text-right font-semibold text-slate-600 dark:text-slate-300 cursor-pointer hover:text-primary select-none"
                 onClick={() => toggleSort('name')}
               >
                 الاسم{sortIcon('name')}
               </th>
               <th
                 scope="col"
-                className="py-3 px-2 md:px-4 text-right font-semibold text-slate-600 cursor-pointer hover:text-primary select-none"
+                className="py-3 px-2 md:px-4 text-right font-semibold text-slate-600 dark:text-slate-300 cursor-pointer hover:text-primary select-none"
                 onClick={() => toggleSort('degree')}
               >
                 الدرجة{sortIcon('degree')}
               </th>
-              <th scope="col" className="py-3 px-2 md:px-4 text-right font-semibold text-slate-600">الحالة</th>
+              <th scope="col" className="py-3 px-2 md:px-4 text-right font-semibold text-slate-600 dark:text-slate-300">الحالة</th>
             </tr>
           </thead>
           <tbody>
             {pageData.map((s) => (
-              <tr key={s.seat} className="border-b border-slate-100 hover:bg-slate-50">
-                <td className="py-2.5 px-2 md:px-4 font-mono text-slate-600">{s.seat}</td>
-                <td className="py-2.5 px-2 md:px-4 font-semibold text-slate-900 truncate max-w-[160px] md:max-w-none">{s.name}</td>
+              <tr key={s.seat} className="border-b border-slate-100 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-700/50">
+                <td className="py-2.5 px-2 md:px-4 font-mono text-slate-600 dark:text-slate-300">{s.seat}</td>
+                <td className="py-2.5 px-2 md:px-4 font-semibold text-slate-900 dark:text-slate-100 truncate max-w-[160px] md:max-w-none">{s.name}</td>
                 <td className="py-2.5 px-2 md:px-4 font-bold text-primary">
                   {s.degree}
                   {s.degree === 0 && s.status === 'ناجح دور أول' && (
                     <WarningTooltip />
                   )}
-                  <span className="text-xs md:text-sm font-normal text-slate-500">({(s.degree / 320 * 100).toFixed(1)}%)</span>
+                  <span className="text-xs md:text-sm font-normal text-slate-500 dark:text-slate-400">({(s.degree / 320 * 100).toFixed(1)}%)</span>
                 </td>
                 <td className="py-2.5 px-2 md:px-4">
                   <StatusBadge status={s.status} />
@@ -159,7 +161,7 @@ export default function AllStudentsPage() {
           <button
             onClick={() => setPage((p) => Math.max(1, p - 1))}
             disabled={page === 1}
-            className="px-3 py-1.5 rounded-lg border border-slate-200 text-sm disabled:opacity-40 hover:bg-slate-50"
+            className="px-3 py-1.5 rounded-lg border border-slate-200 dark:border-slate-600 text-sm disabled:opacity-40 hover:bg-slate-50 dark:hover:bg-slate-700 dark:text-slate-200"
             aria-label="الصفحة السابقة"
           >
             السابق
@@ -184,7 +186,7 @@ export default function AllStudentsPage() {
                 className={`px-2 md:px-3 py-1.5 rounded-lg text-sm border ${
                   page === pageNum
                     ? 'bg-primary text-white border-primary'
-                    : 'border-slate-200 hover:bg-slate-50'
+                    : 'border-slate-200 dark:border-slate-600 hover:bg-slate-50 dark:hover:bg-slate-700 dark:text-slate-200'
                 }`}
               >
                 {pageNum}
@@ -194,7 +196,7 @@ export default function AllStudentsPage() {
           <button
             onClick={() => setPage((p) => Math.min(totalPages, p + 1))}
             disabled={page === totalPages}
-            className="px-3 py-1.5 rounded-lg border border-slate-200 text-sm disabled:opacity-40 hover:bg-slate-50"
+            className="px-3 py-1.5 rounded-lg border border-slate-200 dark:border-slate-600 text-sm disabled:opacity-40 hover:bg-slate-50 dark:hover:bg-slate-700 dark:text-slate-200"
             aria-label="الصفحة التالية"
           >
             التالي
@@ -206,14 +208,14 @@ export default function AllStudentsPage() {
 }
 
 const statusClasses: Record<string, string> = {
-  'ناجح دور أول': 'bg-green-100 text-green-800',
-  'دور ثان': 'bg-yellow-100 text-yellow-800',
-  'راسب دور أول': 'bg-red-100 text-red-800',
-  'غياب كلى دور أول': 'bg-gray-100 text-gray-800',
+  'ناجح دور أول': 'bg-green-100 text-green-800 dark:bg-green-900/30 dark:text-green-300',
+  'دور ثان': 'bg-yellow-100 text-yellow-800 dark:bg-yellow-900/30 dark:text-yellow-300',
+  'راسب دور أول': 'bg-red-100 text-red-800 dark:bg-red-900/30 dark:text-red-300',
+  'غياب كلى دور أول': 'bg-gray-100 text-gray-800 dark:bg-gray-900/30 dark:text-gray-300',
 };
 
 function StatusBadge({ status }: { status: string }) {
-  const cls = statusClasses[status] || 'bg-slate-100 text-slate-800';
+  const cls = statusClasses[status] || 'bg-slate-100 text-slate-800 dark:bg-slate-700 dark:text-slate-200';
   return (
     <span className={`inline-block px-2 py-0.5 rounded-full text-xs font-semibold ${cls}`}>
       {status}

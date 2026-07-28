@@ -26,10 +26,10 @@ export default function HomePage() {
   return (
     <div className="flex flex-col items-center justify-center min-h-[60vh] gap-8">
       <div className="text-center">
-        <h2 className="text-3xl md:text-4xl font-bold text-slate-900 mb-3">
+        <h2 className="text-3xl md:text-4xl font-bold text-slate-900 dark:text-slate-100 mb-3">
           نتيجة ثانوية عامة 2026
         </h2>
-        <p className="text-slate-500 text-lg">الدور الأول - ابحث عن نتيجتك</p>
+        <p className="text-slate-500 dark:text-slate-400 text-lg">الدور الأول - ابحث عن نتيجتك</p>
       </div>
 
       <form onSubmit={handleSubmit} className="w-full max-w-xl" role="search">
@@ -41,7 +41,7 @@ export default function HomePage() {
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             placeholder="ابحث بالاسم أو رقم الجلوس..."
-            className="flex-1 px-5 py-3.5 rounded-xl border-2 border-slate-200 focus:border-primary focus:outline-none text-lg bg-white shadow-sm"
+            className="flex-1 px-5 py-3.5 rounded-xl border-2 border-slate-200 dark:border-slate-600 focus:border-primary focus:outline-none text-lg bg-white dark:bg-slate-800 dark:text-slate-100 shadow-sm"
           />
           <button
             type="submit"
@@ -55,17 +55,17 @@ export default function HomePage() {
       </form>
 
       <div className="grid grid-cols-1 md:grid-cols-3 gap-4 w-full max-w-xl text-center" aria-live="polite">
-        <div className="bg-white rounded-xl p-4 shadow-sm border border-slate-100">
+        <div className="bg-white dark:bg-slate-800 rounded-xl p-4 shadow-sm border border-slate-100 dark:border-slate-700">
           <p className="text-2xl font-bold text-primary">{total}</p>
-          <p className="text-sm text-slate-500">طالب وطالبة</p>
+          <p className="text-sm text-slate-500 dark:text-slate-400">طالب وطالبة</p>
         </div>
-        <div className="bg-white rounded-xl p-4 shadow-sm border border-slate-100">
+        <div className="bg-white dark:bg-slate-800 rounded-xl p-4 shadow-sm border border-slate-100 dark:border-slate-700">
           <p className="text-2xl font-bold text-green-600">{passed}</p>
-          <p className="text-sm text-slate-500">ناجح دور أول</p>
+          <p className="text-sm text-slate-500 dark:text-slate-400">ناجح دور أول</p>
         </div>
-        <div className="bg-white rounded-xl p-4 shadow-sm border border-slate-100">
+        <div className="bg-white dark:bg-slate-800 rounded-xl p-4 shadow-sm border border-slate-100 dark:border-slate-700">
           <p className="text-2xl font-bold text-yellow-600">{secondRound}</p>
-          <p className="text-sm text-slate-500">دور ثان</p>
+          <p className="text-sm text-slate-500 dark:text-slate-400">دور ثان</p>
         </div>
       </div>
     </div>
