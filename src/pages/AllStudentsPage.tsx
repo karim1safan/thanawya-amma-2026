@@ -1,0 +1,195 @@
+import { useState, useMemo } from 'react';
+import { useData } from '../context/DataContext';
+
+const PAGE_SIZE_OPTIONS = [50, 100, 200];
+
+export default function AllStudentsPage() {
+  const { students, loading } = useData();
+  const [page, setPage] = useState(1);
+  const [pageSize, setPageSize] = useState(100);
+  const [sortKey, setSortKey] = useState<'seat' | 'name' | 'degree'>('seat');
+  const [sortDir, setSortDir] = useState<'asc' | 'desc'>('asc');
+  const [filter, setFilter] = useState('');
+
+  const filtered = useMemo(() => {
+    let list = students;
+    if (filter.trim()) {
+      const q = filter.trim().toLowerCase();
+      list = students.filter(
+        (s) =>
+          s.name.toLowerCase().includes(q) ||
+          String(s.seat).includes(q)
+      );
+    }
+    return [...list].sort((a, b) => {
+      const av = a[sortKey];
+      const bv = b[sortKey];
+      if (typeof av === 'number' && typeof bv === 'number') {
+        return sortDir === 'asc' ? av - bv : bv - av;
+      }
+      return sortDir === 'asc'
+        ? String(av).localeCompare(String(bv), 'ar')
+        : String(bv).localeCompare(String(av), 'ar');
+    });
+  }, [students, sortKey, sortDir, filter]);
+
+  const totalPages = Math.ceil(filtered.length / pageSize);
+  const pageData = filtered.slice((page - 1) * pageSize, page * pageSize);
+
+  const toggleSort = (key: typeof sortKey) => {
+    if (sortKey === key) {
+      setSortDir((d) => (d === 'asc' ? 'desc' : 'asc'));
+    } else {
+      setSortKey(key);
+      setSortDir('asc');
+    }
+    setPage(1);
+  };
+
+  if (loading) {
+    return (
+      <div className="flex items-center justify-center min-h-[50vh]">
+        <div className="w-12 h-12 border-4 border-primary border-t-transparent rounded-full animate-spin" />
+      </div>
+    );
+  }
+
+  const sortIcon = (key: typeof sortKey) =>
+    sortKey === key ? (sortDir === 'asc' ? ' ▲' : ' ▼') : '';
+
+  return (
+    <div className="space-y-4">
+      <h2 className="text-2xl font-bold text-slate-900">جميع الطلاب</h2>
+
+      <div className="flex flex-wrap gap-3 items-center">
+        <input
+          type="text"
+          value={filter}
+          onChange={(e) => {
+            setFilter(e.target.value);
+            setPage(1);
+          }}
+          placeholder="تصفية بالاسم أو رقم الجلوس..."
+          className="px-4 py-2 rounded-lg border border-slate-200 focus:border-primary focus:outline-none flex-1 min-w-[200px]"
+        />
+        <select
+          value={pageSize}
+          onChange={(e) => {
+            setPageSize(Number(e.target.value));
+            setPage(1);
+          }}
+          className="px-3 py-2 rounded-lg border border-slate-200 bg-white"
+        >
+          {PAGE_SIZE_OPTIONS.map((n) => (
+            <option key={n} value={n}>{n} نتيجة</option>
+          ))}
+        </select>
+      </div>
+
+      <p className="text-sm text-slate-500">
+        {filtered.length.toLocaleString('ar-EG')} نتيجة
+        {filter && ' (مفلترة)'}
+      </p>
+
+      <div className="overflow-x-auto bg-white rounded-xl shadow-sm border border-slate-200">
+        <table className="w-full text-sm">
+          <thead>
+            <tr className="border-b border-slate-200 bg-slate-50">
+              <th
+                className="py-3 px-4 text-right font-semibold text-slate-600 cursor-pointer hover:text-primary select-none"
+                onClick={() => toggleSort('seat')}
+              >
+                رقم الجلوس{sortIcon('seat')}
+              </th>
+              <th
+                className="py-3 px-4 text-right font-semibold text-slate-600 cursor-pointer hover:text-primary select-none"
+                onClick={() => toggleSort('name')}
+              >
+                الاسم{sortIcon('name')}
+              </th>
+              <th
+                className="py-3 px-4 text-right font-semibold text-slate-600 cursor-pointer hover:text-primary select-none"
+                onClick={() => toggleSort('degree')}
+              >
+                الدرجة{sortIcon('degree')}
+              </th>
+              <th className="py-3 px-4 text-right font-semibold text-slate-600">الحالة</th>
+            </tr>
+          </thead>
+          <tbody>
+            {pageData.map((s) => (
+              <tr key={s.seat} className="border-b border-slate-100 hover:bg-slate-50">
+                <td className="py-2.5 px-4 font-mono text-slate-600">{s.seat}</td>
+                <td className="py-2.5 px-4 font-semibold text-slate-900">{s.name}</td>
+                <td className="py-2.5 px-4 font-bold text-primary">{s.degree}</td>
+                <td className="py-2.5 px-4">
+                  <StatusBadge status={s.status} />
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+
+      {totalPages > 1 && (
+        <div className="flex items-center justify-center gap-2 flex-wrap">
+          <button
+            onClick={() => setPage((p) => Math.max(1, p - 1))}
+            disabled={page === 1}
+            className="px-3 py-1.5 rounded-lg border border-slate-200 text-sm disabled:opacity-40 hover:bg-slate-50"
+          >
+            السابق
+          </button>
+          {Array.from({ length: Math.min(7, totalPages) }, (_, i) => {
+            let pageNum: number;
+            if (totalPages <= 7) {
+              pageNum = i + 1;
+            } else if (page <= 4) {
+              pageNum = i + 1;
+            } else if (page >= totalPages - 3) {
+              pageNum = totalPages - 6 + i;
+            } else {
+              pageNum = page - 3 + i;
+            }
+            return (
+              <button
+                key={pageNum}
+                onClick={() => setPage(pageNum)}
+                className={`px-3 py-1.5 rounded-lg text-sm border ${
+                  page === pageNum
+                    ? 'bg-primary text-white border-primary'
+                    : 'border-slate-200 hover:bg-slate-50'
+                }`}
+              >
+                {pageNum}
+              </button>
+            );
+          })}
+          <button
+            onClick={() => setPage((p) => Math.min(totalPages, p + 1))}
+            disabled={page === totalPages}
+            className="px-3 py-1.5 rounded-lg border border-slate-200 text-sm disabled:opacity-40 hover:bg-slate-50"
+          >
+            التالي
+          </button>
+        </div>
+      )}
+    </div>
+  );
+}
+
+const statusClasses: Record<string, string> = {
+  'ناجح دور أول': 'bg-green-100 text-green-800',
+  'دور ثان': 'bg-yellow-100 text-yellow-800',
+  'راسب دور أول': 'bg-red-100 text-red-800',
+  'غياب كلى دور أول': 'bg-gray-100 text-gray-800',
+};
+
+function StatusBadge({ status }: { status: string }) {
+  const cls = statusClasses[status] || 'bg-slate-100 text-slate-800';
+  return (
+    <span className={`inline-block px-2 py-0.5 rounded-full text-xs font-semibold ${cls}`}>
+      {status}
+    </span>
+  );
+}

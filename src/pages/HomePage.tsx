@@ -1,0 +1,62 @@
+import { useState, type FormEvent } from 'react';
+import { useNavigate } from 'react-router-dom';
+
+export default function HomePage() {
+  const [query, setQuery] = useState('');
+  const navigate = useNavigate();
+
+  const handleSubmit = (e: FormEvent) => {
+    e.preventDefault();
+    const trimmed = query.trim();
+    if (!trimmed) return;
+    if (/^\d+$/.test(trimmed)) {
+      navigate(`/search?seat=${trimmed}`);
+    } else {
+      navigate(`/search?name=${encodeURIComponent(trimmed)}`);
+    }
+  };
+
+  return (
+    <div className="flex flex-col items-center justify-center min-h-[60vh] gap-8">
+      <div className="text-center">
+        <h2 className="text-3xl md:text-4xl font-bold text-slate-900 mb-3">
+          نتيجة ثانوية عامة 2026
+        </h2>
+        <p className="text-slate-500 text-lg">الدور الأول - ابحث عن نتيجتك</p>
+      </div>
+
+      <form onSubmit={handleSubmit} className="w-full max-w-xl">
+        <div className="flex gap-2">
+          <input
+            type="text"
+            value={query}
+            onChange={(e) => setQuery(e.target.value)}
+            placeholder="ابحث بالاسم أو رقم الجلوس..."
+            className="flex-1 px-5 py-3.5 rounded-xl border-2 border-slate-200 focus:border-primary focus:outline-none text-lg bg-white shadow-sm"
+          />
+          <button
+            type="submit"
+            className="px-8 py-3.5 bg-primary text-white rounded-xl font-bold text-lg hover:bg-primary-dark transition-colors shadow-md cursor-pointer"
+          >
+            بحث
+          </button>
+        </div>
+      </form>
+
+      <div className="grid grid-cols-1 md:grid-cols-3 gap-4 w-full max-w-xl text-center">
+        <div className="bg-white rounded-xl p-4 shadow-sm border border-slate-100">
+          <p className="text-2xl font-bold text-primary">919,396</p>
+          <p className="text-sm text-slate-500">طالب وطالبة</p>
+        </div>
+        <div className="bg-white rounded-xl p-4 shadow-sm border border-slate-100">
+          <p className="text-2xl font-bold text-green-600">650,909</p>
+          <p className="text-sm text-slate-500">ناجح دور أول</p>
+        </div>
+        <div className="bg-white rounded-xl p-4 shadow-sm border border-slate-100">
+          <p className="text-2xl font-bold text-yellow-600">210,511</p>
+          <p className="text-sm text-slate-500">دور ثان</p>
+        </div>
+      </div>
+    </div>
+  );
+}
