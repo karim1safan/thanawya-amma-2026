@@ -1,4 +1,5 @@
 import type { Student } from '../types';
+import WarningTooltip from './WarningTooltip';
 
 const statusColors: Record<string, string> = {
   'ناجح دور أول': 'bg-green-100 text-green-800 border-green-300',
@@ -23,13 +24,7 @@ export default function StudentCard({ student }: { student: Student }) {
           <div className="flex items-center gap-1.5">
             <p className="text-2xl font-bold text-primary">{student.degree}</p>
             {student.degree === 0 && student.status === 'ناجح دور أول' && (
-              <span
-                className="text-yellow-500 text-lg cursor-help"
-                title={"درجة صفر مع نتيجة \"ناجح\" قد تحدث في الحالات التالية:\n- طالب غائب عن بعض المواد ولديه درجات في مواد أخرى\n- طالب ذو احتياجات خاصة بقواعد تقييم مختلفة\n- خطأ في إدخال البيانات في النظام الرسمي\nهذه النتيجة كما هي في البيانات المصدرية الرسمية"}
-                aria-label="تنبيه: النتيجة قد تكون غير مكتملة"
-              >
-                ⚠️
-              </span>
+              <WarningTooltip />
             )}
           </div>
           <p className="text-sm font-semibold text-primary-light">{(student.degree / 320 * 100).toFixed(1)}%</p>

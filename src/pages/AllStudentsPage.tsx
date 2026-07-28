@@ -1,5 +1,6 @@
 import { useState, useMemo, useEffect } from 'react';
 import { useData } from '../context/DataContext';
+import WarningTooltip from '../components/WarningTooltip';
 
 const PAGE_SIZE_OPTIONS = [50, 100, 200];
 
@@ -140,13 +141,7 @@ export default function AllStudentsPage() {
                 <td className="py-2.5 px-2 md:px-4 font-bold text-primary">
                   {s.degree}
                   {s.degree === 0 && s.status === 'ناجح دور أول' && (
-                    <span
-                      className="text-yellow-500 text-xs mr-1 cursor-help"
-                      title={"درجة صفر مع نتيجة \"ناجح\" قد تحدث في الحالات التالية:\n- طالب غائب عن بعض المواد ولديه درجات في مواد أخرى\n- طالب ذو احتياجات خاصة بقواعد تقييم مختلفة\n- خطأ في إدخال البيانات في النظام الرسمي\nهذه النتيجة كما هي في البيانات المصدرية الرسمية"}
-                      aria-label="تنبيه: النتيجة قد تكون غير مكتملة"
-                    >
-                      ⚠️
-                    </span>
+                    <WarningTooltip />
                   )}
                   <span className="text-xs md:text-sm font-normal text-slate-500">({(s.degree / 320 * 100).toFixed(1)}%)</span>
                 </td>
