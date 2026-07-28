@@ -108,6 +108,7 @@ export default function Layout() {
 
       <footer className="bg-slate-800 text-slate-400 text-center py-6 text-sm">
         <p>نتيجة ثانوية عامة 2026 - الدور الأول</p>
+        <p className="mt-3 text-slate-500 text-lg"> كريم سعفان ©</p>
         <div className="flex items-center justify-center gap-4 mt-3">
           <a
             href="https://www.linkedin.com/in/karimsafan"
@@ -137,7 +138,6 @@ export default function Layout() {
             <FaWhatsapp className="w-5 h-5" />
           </a>
         </div>
-        <p className="mt-3 text-slate-500"> كريم سعفان ©</p>
       </footer>
     </div>
   );
