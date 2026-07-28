@@ -73,7 +73,7 @@ export default function AllStudentsPage() {
     <div className="space-y-4">
       <h2 className="text-xl md:text-2xl font-bold text-slate-900 dark:text-slate-100">جميع الطلاب</h2>
 
-      <div className="flex flex-wrap gap-3 items-center">
+      <div className="flex flex-col sm:flex-row gap-3 items-stretch sm:items-center">
         <label htmlFor="filter-input" className="sr-only">تصفية بالاسم أو رقم الجلوس</label>
         <input
           id="filter-input"
@@ -84,7 +84,7 @@ export default function AllStudentsPage() {
             setPage(1);
           }}
           placeholder="تصفية بالاسم أو رقم الجلوس..."
-          className="px-4 py-2 rounded-lg border border-slate-200 dark:border-slate-600 focus:border-primary focus:outline-none flex-1 min-w-[200px] bg-white dark:bg-slate-800 dark:text-slate-100"
+          className="px-4 py-2 rounded-lg border border-slate-200 dark:border-slate-600 focus:border-primary focus:outline-none flex-1 min-w-0 bg-white dark:bg-slate-800 dark:text-slate-100"
         />
         <label htmlFor="page-size-select" className="sr-only">عدد النتائج في كل صفحة</label>
         <select
@@ -108,56 +108,75 @@ export default function AllStudentsPage() {
       </p>
 
       <div className="overflow-x-auto bg-white dark:bg-slate-800 rounded-xl shadow-sm border border-slate-200 dark:border-slate-700">
-        <table className="w-full text-xs md:text-sm">
+        {/* Desktop table */}
+        <table className="w-full text-xs md:text-sm hidden md:table">
           <thead>
             <tr className="border-b border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900">
               <th
                 scope="col"
-                className="py-3 px-2 md:px-4 text-right font-semibold text-slate-600 dark:text-slate-300 cursor-pointer hover:text-primary select-none"
+                className="py-3 px-4 text-right font-semibold text-slate-600 dark:text-slate-300 cursor-pointer hover:text-primary select-none"
                 onClick={() => toggleSort('seat')}
               >
                 رقم الجلوس{sortIcon('seat')}
               </th>
               <th
                 scope="col"
-                className="py-3 px-2 md:px-4 text-right font-semibold text-slate-600 dark:text-slate-300 cursor-pointer hover:text-primary select-none"
+                className="py-3 px-4 text-right font-semibold text-slate-600 dark:text-slate-300 cursor-pointer hover:text-primary select-none"
                 onClick={() => toggleSort('name')}
               >
                 الاسم{sortIcon('name')}
               </th>
               <th
                 scope="col"
-                className="py-3 px-2 md:px-4 text-right font-semibold text-slate-600 dark:text-slate-300 cursor-pointer hover:text-primary select-none"
+                className="py-3 px-4 text-right font-semibold text-slate-600 dark:text-slate-300 cursor-pointer hover:text-primary select-none"
                 onClick={() => toggleSort('degree')}
               >
                 الدرجة{sortIcon('degree')}
               </th>
-              <th scope="col" className="py-3 px-2 md:px-4 text-right font-semibold text-slate-600 dark:text-slate-300">الحالة</th>
+              <th scope="col" className="py-3 px-4 text-right font-semibold text-slate-600 dark:text-slate-300">الحالة</th>
             </tr>
           </thead>
           <tbody>
             {pageData.map((s) => (
               <tr key={s.seat} className="border-b border-slate-100 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-700/50">
-                <td className="py-2.5 px-2 md:px-4 font-mono text-slate-600 dark:text-slate-300">{s.seat}</td>
-                <td className="py-2.5 px-2 md:px-4 font-semibold text-slate-900 dark:text-slate-100 truncate max-w-[160px] md:max-w-none">{s.name}</td>
-                <td className="py-2.5 px-2 md:px-4 font-bold text-primary">
+                <td className="py-2.5 px-4 font-mono text-slate-600 dark:text-slate-300">{s.seat}</td>
+                <td className="py-2.5 px-4 font-semibold text-slate-900 dark:text-slate-100 truncate max-w-none">{s.name}</td>
+                <td className="py-2.5 px-4 font-bold text-primary">
                   {s.degree}
                   {s.degree === 0 && s.status === 'ناجح دور أول' && (
                     <WarningTooltip />
                   )}
-                  <span className="text-xs md:text-sm font-normal text-slate-500 dark:text-slate-400">({(s.degree / 320 * 100).toFixed(1)}%)</span>
+                  <span className="text-sm font-normal text-slate-500 dark:text-slate-400">({(s.degree / 320 * 100).toFixed(1)}%)</span>
                 </td>
-                <td className="py-2.5 px-2 md:px-4">
+                <td className="py-2.5 px-4">
                   <StatusBadge status={s.status} />
                 </td>
               </tr>
             ))}
           </tbody>
         </table>
+
+        {/* Mobile card layout */}
+        <div className="md:hidden divide-y divide-slate-100 dark:divide-slate-700">
+          {pageData.map((s) => (
+            <div key={s.seat} className="p-3 flex items-center justify-between gap-3">
+              <div className="flex-1 min-w-0">
+                <p className="font-semibold text-sm text-slate-900 dark:text-slate-100 truncate">{s.name}</p>
+                <p className="text-xs text-slate-500 dark:text-slate-400 font-mono mt-0.5">{s.seat}</p>
+              </div>
+              <div className="text-left shrink-0">
+                <p className="font-bold text-primary">{s.degree} <span className="text-xs font-normal text-slate-500 dark:text-slate-400">({(s.degree / 320 * 100).toFixed(1)}%)</span></p>
+                <StatusBadge status={s.status} />
+              </div>
+            </div>
+          ))}
+        </div>
       </div>
 
       {totalPages > 1 && (
-        <nav className="flex items-center justify-center gap-2 flex-wrap" aria-label="تنقل بين الصفحات">
+        <nav className="flex flex-col items-center gap-2" aria-label="تنقل بين الصفحات">
+          <p className="text-sm text-slate-500 dark:text-slate-400">صفحة {page.toLocaleString('ar-EG')} من {totalPages.toLocaleString('ar-EG')}</p>
+          <div className="flex items-center gap-2 flex-wrap justify-center">
           <button
             onClick={() => setPage((p) => Math.max(1, p - 1))}
             disabled={page === 1}
@@ -201,6 +220,7 @@ export default function AllStudentsPage() {
           >
             التالي
           </button>
+          </div>
         </nav>
       )}
     </div>

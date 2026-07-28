@@ -15,10 +15,10 @@ export default function BackToTop() {
   return (
     <button
       onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
-      className="fixed bottom-6 left-6 z-50 w-12 h-12 bg-primary text-white rounded-full shadow-lg flex items-center justify-center hover:bg-primary-dark transition-colors cursor-pointer"
+      className="fixed bottom-6 left-6 z-50 w-10 h-10 md:w-12 md:h-12 bg-primary text-white rounded-full shadow-lg flex items-center justify-center hover:bg-primary-dark transition-colors cursor-pointer"
       aria-label="العودة للأعلى"
     >
-      <HiArrowUp className="w-6 h-6" />
+      <HiArrowUp className="w-5 h-5 md:w-6 md:h-6" />
     </button>
   );
 }

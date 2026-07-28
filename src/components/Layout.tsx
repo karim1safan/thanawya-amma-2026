@@ -1,6 +1,14 @@
 import { useState } from "react";
 import { NavLink, Outlet } from "react-router-dom";
-import { HiHome, HiChartBar, HiUserGroup, HiBars3, HiXMark, HiSun, HiMoon } from "react-icons/hi2";
+import {
+  HiHome,
+  HiChartBar,
+  HiUserGroup,
+  HiBars3,
+  HiXMark,
+  HiSun,
+  HiMoon,
+} from "react-icons/hi2";
 import { FaLinkedinIn, FaTwitter, FaWhatsapp } from "react-icons/fa";
 import { useTheme } from "../context/ThemeContext";
 import BackToTop from "./BackToTop";
@@ -26,10 +34,15 @@ export default function Layout() {
 
       <header className="bg-primary dark:bg-slate-800 text-white shadow-lg sticky top-0 z-50">
         <div className="max-w-6xl mx-auto px-4 py-3 flex items-center justify-between">
-          <h1 className="text-lg md:text-xl font-bold">نتيجة ثانوية عامة 2026</h1>
+          <h1 className="text-base sm:text-lg md:text-xl font-bold truncate max-w-[140px] sm:max-w-none">
+            نتيجة ثانوية عامة 2026
+          </h1>
 
           {/* Desktop nav */}
-          <nav className="hidden md:flex items-center gap-1" aria-label="التنقل الرئيسي">
+          <nav
+            className="hidden md:flex items-center gap-1"
+            aria-label="التنقل الرئيسي"
+          >
             {links.map((link) => (
               <NavLink
                 key={link.to}
@@ -50,9 +63,13 @@ export default function Layout() {
             <button
               onClick={toggle}
               className="p-2 rounded-lg hover:bg-white/10 transition-colors cursor-pointer"
-              aria-label={theme === 'dark' ? 'الوضع النهاري' : 'الوضع الليلي'}
+              aria-label={theme === "dark" ? "الوضع النهاري" : "الوضع الليلي"}
             >
-              {theme === 'dark' ? <HiSun className="w-5 h-5" /> : <HiMoon className="w-5 h-5" />}
+              {theme === "dark" ? (
+                <HiSun className="w-5 h-5" />
+              ) : (
+                <HiMoon className="w-5 h-5" />
+              )}
             </button>
           </nav>
 
@@ -61,9 +78,13 @@ export default function Layout() {
             <button
               onClick={toggle}
               className="p-2 rounded-lg hover:bg-white/10 transition-colors cursor-pointer"
-              aria-label={theme === 'dark' ? 'الوضع النهاري' : 'الوضع الليلي'}
+              aria-label={theme === "dark" ? "الوضع النهاري" : "الوضع الليلي"}
             >
-              {theme === 'dark' ? <HiSun className="w-5 h-5" /> : <HiMoon className="w-5 h-5" />}
+              {theme === "dark" ? (
+                <HiSun className="w-5 h-5" />
+              ) : (
+                <HiMoon className="w-5 h-5" />
+              )}
             </button>
             <button
               className="p-2 rounded-lg hover:bg-white/10 transition-colors cursor-pointer"
@@ -72,14 +93,22 @@ export default function Layout() {
               aria-expanded={menuOpen}
               aria-controls="mobile-menu"
             >
-              {menuOpen ? <HiXMark className="w-6 h-6" /> : <HiBars3 className="w-6 h-6" />}
+              {menuOpen ? (
+                <HiXMark className="w-6 h-6" />
+              ) : (
+                <HiBars3 className="w-6 h-6" />
+              )}
             </button>
           </div>
         </div>
 
         {/* Mobile dropdown menu */}
         {menuOpen && (
-          <nav id="mobile-menu" className="md:hidden border-t border-white/10 px-4 pb-3" aria-label="التنقل الرئيسي">
+          <nav
+            id="mobile-menu"
+            className="md:hidden border-t border-white/10 px-4 pb-3"
+            aria-label="التنقل الرئيسي"
+          >
             {links.map((link) => (
               <NavLink
                 key={link.to}
@@ -102,11 +131,14 @@ export default function Layout() {
         )}
       </header>
 
-      <main id="main-content" className="flex-1 max-w-6xl mx-auto w-full px-4 py-4 md:py-6">
+      <main
+        id="main-content"
+        className="flex-1 max-w-6xl mx-auto w-full px-4 py-4 md:py-6"
+      >
         <Outlet />
       </main>
 
-      <footer className="bg-slate-800 dark:bg-slate-900 text-slate-400 text-center py-6 text-sm">
+      <footer className="bg-slate-100 dark:bg-slate-900 text-slate-400 dark:text-slate-500 text-center py-6 text-sm">
         <p>نتيجة ثانوية عامة 2026 - الدور الأول</p>
         <div className="flex items-center justify-center gap-4 mt-3">
           <a
@@ -137,7 +169,10 @@ export default function Layout() {
             <FaWhatsapp className="w-5 h-5" />
           </a>
         </div>
-        <p className="mt-3 text-slate-500">© كريم سعفان</p>
+        <p className="mt-3 text-lg font-bold text-slate-900 dark:text-white">
+          {" "}
+          كريم سعفان ©{" "}
+        </p>
       </footer>
 
       <BackToTop />

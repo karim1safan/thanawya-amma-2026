@@ -1,5 +1,7 @@
 @import "tailwindcss";
 
+@custom-variant dark (&:where(.dark, .dark *));
+
 @theme {
   --color-primary: #1e40af;
   --color-primary-light: #3b82f6;
@@ -14,6 +16,7 @@
 html {
   direction: rtl;
   font-family: 'Readex Pro', 'Noto Sans Arabic', sans-serif;
+  overscroll-behavior: none;
 }
 
 body {
@@ -27,72 +30,8 @@ html.dark body {
   @apply bg-slate-900 text-slate-100;
 }
 
-html.dark .bg-white {
+html.dark ::-webkit-scrollbar-track {
   @apply bg-slate-800;
-}
-
-html.dark .bg-slate-50 {
-  @apply bg-slate-800;
-}
-
-html.dark .text-slate-900 {
-  @apply text-slate-100;
-}
-
-html.dark .text-slate-800 {
-  @apply text-slate-200;
-}
-
-html.dark .text-slate-600 {
-  @apply text-slate-300;
-}
-
-html.dark .text-slate-500 {
-  @apply text-slate-400;
-}
-
-html.dark .text-slate-400 {
-  @apply text-slate-500;
-}
-
-html.dark .border-slate-200 {
-  @apply border-slate-700;
-}
-
-html.dark .border-slate-100 {
-  @apply border-slate-700;
-}
-
-html.dark .bg-slate-50\/50 {
-  @apply bg-slate-800;
-}
-
-html.dark .hover\:bg-slate-50:hover {
-  @apply hover:bg-slate-700;
-}
-
-html.dark .shadow-sm {
-  @apply shadow-md shadow-black/20;
-}
-
-html.dark .bg-green-100 {
-  @apply bg-green-900/30;
-}
-
-html.dark .bg-yellow-100 {
-  @apply bg-yellow-900/30;
-}
-
-html.dark .bg-red-100 {
-  @apply bg-red-900/30;
-}
-
-html.dark .bg-gray-100 {
-  @apply bg-gray-900/30;
-}
-
-html.dark .recharts-cartesian-grid line {
-  stroke: #334155;
 }
 
 /* Prevent text selection on interactive elements for better mobile UX */
