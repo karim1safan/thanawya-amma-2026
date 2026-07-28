@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { NavLink, Outlet } from "react-router-dom";
 import { HiHome, HiChartBar, HiUserGroup, HiBars3, HiXMark } from "react-icons/hi2";
+import { FaLinkedinIn, FaTwitter, FaWhatsapp } from "react-icons/fa";
 
 const links = [
   { to: "/", label: "الرئيسية", icon: HiHome },
@@ -86,10 +87,38 @@ export default function Layout() {
         <Outlet />
       </main>
 
-      <footer className="bg-slate-800 text-slate-400 text-center py-4 text-sm">
-        نتيجة ثانوية عامة 2026 - الدور الأول
-        <br />
-        <span className="text-slate-500">© كريم سعفان</span>
+      <footer className="bg-slate-800 text-slate-400 text-center py-6 text-sm">
+        <p>نتيجة ثانوية عامة 2026 - الدور الأول</p>
+        <div className="flex items-center justify-center gap-4 mt-3">
+          <a
+            href="https://www.linkedin.com/in/karimsafan"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="LinkedIn"
+            className="text-slate-400 hover:text-white transition-colors"
+          >
+            <FaLinkedinIn className="w-5 h-5" />
+          </a>
+          <a
+            href="https://twitter.com/karim_safan11"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Twitter"
+            className="text-slate-400 hover:text-white transition-colors"
+          >
+            <FaTwitter className="w-5 h-5" />
+          </a>
+          <a
+            href="https://wa.me/201556223681"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="WhatsApp"
+            className="text-slate-400 hover:text-white transition-colors"
+          >
+            <FaWhatsapp className="w-5 h-5" />
+          </a>
+        </div>
+        <p className="mt-3 text-slate-500">© كريم سعفان</p>
       </footer>
     </div>
   );
