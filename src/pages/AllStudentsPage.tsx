@@ -1,23 +1,29 @@
-import { useState, useMemo } from 'react';
+import { useState, useMemo, useEffect } from 'react';
 import { useData } from '../context/DataContext';
 
 const PAGE_SIZE_OPTIONS = [50, 100, 200];
 
 export default function AllStudentsPage() {
-  const { students, loading } = useData();
+  const { students, loading, studentsLoaded, loadStudents } = useData();
   const [page, setPage] = useState(1);
   const [pageSize, setPageSize] = useState(100);
   const [sortKey, setSortKey] = useState<'seat' | 'name' | 'degree'>('seat');
   const [sortDir, setSortDir] = useState<'asc' | 'desc'>('asc');
   const [filter, setFilter] = useState('');
 
+  useEffect(() => {
+    if (!loading && !studentsLoaded) {
+      loadStudents();
+    }
+  }, [loading, studentsLoaded, loadStudents]);
+
   const filtered = useMemo(() => {
     let list = students;
     if (filter.trim()) {
-      const q = filter.trim().toLowerCase();
+      const q = filter.trim();
       list = students.filter(
         (s) =>
-          s.name.toLowerCase().includes(q) ||
+          s.name.includes(q) ||
           String(s.seat).includes(q)
       );
     }
@@ -46,10 +52,13 @@ export default function AllStudentsPage() {
     setPage(1);
   };
 
-  if (loading) {
+  if (loading || !studentsLoaded) {
     return (
-      <div className="flex items-center justify-center min-h-[50vh]">
-        <div className="w-12 h-12 border-4 border-primary border-t-transparent rounded-full animate-spin" />
+      <div className="flex items-center justify-center min-h-[50vh]" role="status" aria-label="جاري تحميل بيانات الطلاب">
+        <div className="text-center">
+          <div className="w-12 h-12 border-4 border-primary border-t-transparent rounded-full animate-spin mx-auto mb-4" />
+          <p className="text-slate-500">جاري تحميل بيانات الطلاب...</p>
+        </div>
       </div>
     );
   }
@@ -62,7 +71,9 @@ export default function AllStudentsPage() {
       <h2 className="text-xl md:text-2xl font-bold text-slate-900">جميع الطلاب</h2>
 
       <div className="flex flex-wrap gap-3 items-center">
+        <label htmlFor="filter-input" className="sr-only">تصفية بالاسم أو رقم الجلوس</label>
         <input
+          id="filter-input"
           type="text"
           value={filter}
           onChange={(e) => {
@@ -72,7 +83,9 @@ export default function AllStudentsPage() {
           placeholder="تصفية بالاسم أو رقم الجلوس..."
           className="px-4 py-2 rounded-lg border border-slate-200 focus:border-primary focus:outline-none flex-1 min-w-[200px]"
         />
+        <label htmlFor="page-size-select" className="sr-only">عدد النتائج في كل صفحة</label>
         <select
+          id="page-size-select"
           value={pageSize}
           onChange={(e) => {
             setPageSize(Number(e.target.value));
@@ -86,7 +99,7 @@ export default function AllStudentsPage() {
         </select>
       </div>
 
-      <p className="text-sm text-slate-500">
+      <p className="text-sm text-slate-500" aria-live="polite">
         {filtered.length.toLocaleString('ar-EG')} نتيجة
         {filter && ' (مفلترة)'}
       </p>
@@ -96,24 +109,27 @@ export default function AllStudentsPage() {
           <thead>
             <tr className="border-b border-slate-200 bg-slate-50">
               <th
+                scope="col"
                 className="py-3 px-2 md:px-4 text-right font-semibold text-slate-600 cursor-pointer hover:text-primary select-none"
                 onClick={() => toggleSort('seat')}
               >
                 رقم الجلوس{sortIcon('seat')}
               </th>
               <th
+                scope="col"
                 className="py-3 px-2 md:px-4 text-right font-semibold text-slate-600 cursor-pointer hover:text-primary select-none"
                 onClick={() => toggleSort('name')}
               >
                 الاسم{sortIcon('name')}
               </th>
               <th
+                scope="col"
                 className="py-3 px-2 md:px-4 text-right font-semibold text-slate-600 cursor-pointer hover:text-primary select-none"
                 onClick={() => toggleSort('degree')}
               >
                 الدرجة{sortIcon('degree')}
               </th>
-              <th className="py-3 px-2 md:px-4 text-right font-semibold text-slate-600">الحالة</th>
+              <th scope="col" className="py-3 px-2 md:px-4 text-right font-semibold text-slate-600">الحالة</th>
             </tr>
           </thead>
           <tbody>
@@ -132,11 +148,12 @@ export default function AllStudentsPage() {
       </div>
 
       {totalPages > 1 && (
-        <div className="flex items-center justify-center gap-2 flex-wrap">
+        <nav className="flex items-center justify-center gap-2 flex-wrap" aria-label="تنقل بين الصفحات">
           <button
             onClick={() => setPage((p) => Math.max(1, p - 1))}
             disabled={page === 1}
             className="px-3 py-1.5 rounded-lg border border-slate-200 text-sm disabled:opacity-40 hover:bg-slate-50"
+            aria-label="الصفحة السابقة"
           >
             السابق
           </button>
@@ -155,6 +172,8 @@ export default function AllStudentsPage() {
               <button
                 key={pageNum}
                 onClick={() => setPage(pageNum)}
+                aria-label={`صفحة ${pageNum}`}
+                aria-current={page === pageNum ? 'page' : undefined}
                 className={`px-2 md:px-3 py-1.5 rounded-lg text-sm border ${
                   page === pageNum
                     ? 'bg-primary text-white border-primary'
@@ -169,10 +188,11 @@ export default function AllStudentsPage() {
             onClick={() => setPage((p) => Math.min(totalPages, p + 1))}
             disabled={page === totalPages}
             className="px-3 py-1.5 rounded-lg border border-slate-200 text-sm disabled:opacity-40 hover:bg-slate-50"
+            aria-label="الصفحة التالية"
           >
             التالي
           </button>
-        </div>
+        </nav>
       )}
     </div>
   );

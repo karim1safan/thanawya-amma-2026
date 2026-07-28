@@ -6,9 +6,10 @@ import type { Student } from '../types';
 
 export default function SearchPage() {
   const [searchParams] = useSearchParams();
-  const { searchByName, searchBySeat, loading } = useData();
+  const { searchByName, searchBySeat, loading, studentsLoaded, loadStudents } = useData();
   const [results, setResults] = useState<Student[]>([]);
   const [searched, setSearched] = useState(false);
+  const [searching, setSearching] = useState(false);
 
   useEffect(() => {
     if (loading) return;
@@ -18,21 +19,52 @@ export default function SearchPage() {
     if (seat) {
       const num = parseInt(seat, 10);
       if (!isNaN(num)) {
-        const student = searchBySeat(num);
-        setResults(student ? [student] : []);
+        if (!studentsLoaded) {
+          setSearching(true);
+          loadStudents().then(() => {
+            const student = searchBySeat(num);
+            setResults(student ? [student] : []);
+            setSearched(true);
+            setSearching(false);
+          });
+        } else {
+          const student = searchBySeat(num);
+          setResults(student ? [student] : []);
+          setSearched(true);
+        }
       }
     } else if (name) {
-      setResults(searchByName(name));
+      if (!studentsLoaded) {
+        setSearching(true);
+        loadStudents().then(() => {
+          setResults(searchByName(name));
+          setSearched(true);
+          setSearching(false);
+        });
+      } else {
+        setResults(searchByName(name));
+        setSearched(true);
+      }
     }
-    setSearched(true);
-  }, [searchParams, searchByName, searchBySeat, loading]);
+  }, [searchParams, searchByName, searchBySeat, loading, studentsLoaded, loadStudents]);
 
   if (loading) {
     return (
-      <div className="flex items-center justify-center min-h-[50vh]">
+      <div className="flex items-center justify-center min-h-[50vh]" role="status" aria-label="جاري التحميل">
         <div className="text-center">
           <div className="w-12 h-12 border-4 border-primary border-t-transparent rounded-full animate-spin mx-auto mb-4" />
           <p className="text-slate-500">جاري تحميل البيانات...</p>
+        </div>
+      </div>
+    );
+  }
+
+  if (searching) {
+    return (
+      <div className="flex items-center justify-center min-h-[50vh]" role="status" aria-label="جاري البحث">
+        <div className="text-center">
+          <div className="w-12 h-12 border-4 border-primary border-t-transparent rounded-full animate-spin mx-auto mb-4" />
+          <p className="text-slate-500">جاري تحميل بيانات الطلاب...</p>
         </div>
       </div>
     );
@@ -53,7 +85,7 @@ export default function SearchPage() {
         </div>
       )}
 
-      <div className="grid gap-4">
+      <div className="grid gap-4" aria-live="polite">
         {results.map((student) => (
           <StudentCard key={student.seat} student={student} />
         ))}

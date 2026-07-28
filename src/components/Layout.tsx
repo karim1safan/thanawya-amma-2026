@@ -13,12 +13,19 @@ export default function Layout() {
 
   return (
     <div className="min-h-screen flex flex-col">
+      <a
+        href="#main-content"
+        className="sr-only focus:not-sr-only focus:absolute focus:top-2 focus:right-2 focus:z-[100] focus:bg-primary focus:text-white focus:px-4 focus:py-2 focus:rounded-lg"
+      >
+        تخطى إلى المحتوى
+      </a>
+
       <header className="bg-primary text-white shadow-lg sticky top-0 z-50">
         <div className="max-w-6xl mx-auto px-4 py-3 flex items-center justify-between">
           <h1 className="text-lg md:text-xl font-bold">نتيجة ثانوية عامة 2026</h1>
 
           {/* Desktop nav */}
-          <nav className="hidden md:flex gap-1">
+          <nav className="hidden md:flex gap-1" aria-label="التنقل الرئيسي">
             {links.map((link) => (
               <NavLink
                 key={link.to}
@@ -43,6 +50,8 @@ export default function Layout() {
             className="md:hidden p-2 rounded-lg hover:bg-white/10 transition-colors"
             onClick={() => setMenuOpen((o) => !o)}
             aria-label="القائمة"
+            aria-expanded={menuOpen}
+            aria-controls="mobile-menu"
           >
             {menuOpen ? <HiXMark className="w-6 h-6" /> : <HiBars3 className="w-6 h-6" />}
           </button>
@@ -50,7 +59,7 @@ export default function Layout() {
 
         {/* Mobile dropdown menu */}
         {menuOpen && (
-          <nav className="md:hidden border-t border-white/10 px-4 pb-3">
+          <nav id="mobile-menu" className="md:hidden border-t border-white/10 px-4 pb-3" aria-label="التنقل الرئيسي">
             {links.map((link) => (
               <NavLink
                 key={link.to}
@@ -73,7 +82,7 @@ export default function Layout() {
         )}
       </header>
 
-      <main className="flex-1 max-w-6xl mx-auto w-full px-4 py-4 md:py-6">
+      <main id="main-content" className="flex-1 max-w-6xl mx-auto w-full px-4 py-4 md:py-6">
         <Outlet />
       </main>
 

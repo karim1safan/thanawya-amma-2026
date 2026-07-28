@@ -1,10 +1,12 @@
 import { useState, type FormEvent } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { FiSearch } from 'react-icons/fi';
+import { useData } from '../context/DataContext';
 
 export default function HomePage() {
   const [query, setQuery] = useState('');
   const navigate = useNavigate();
+  const { stats } = useData();
 
   const handleSubmit = (e: FormEvent) => {
     e.preventDefault();
@@ -17,6 +19,10 @@ export default function HomePage() {
     }
   };
 
+  const total = stats?.totalStudents?.toLocaleString('ar-EG') ?? '...';
+  const passed = stats?.statusCounts['ناجح دور أول']?.toLocaleString('ar-EG') ?? '...';
+  const secondRound = stats?.statusCounts['دور ثان']?.toLocaleString('ar-EG') ?? '...';
+
   return (
     <div className="flex flex-col items-center justify-center min-h-[60vh] gap-8">
       <div className="text-center">
@@ -26,9 +32,11 @@ export default function HomePage() {
         <p className="text-slate-500 text-lg">الدور الأول - ابحث عن نتيجتك</p>
       </div>
 
-      <form onSubmit={handleSubmit} className="w-full max-w-xl">
+      <form onSubmit={handleSubmit} className="w-full max-w-xl" role="search">
         <div className="flex gap-2">
+          <label htmlFor="search-input" className="sr-only">ابحث بالاسم أو رقم الجلوس</label>
           <input
+            id="search-input"
             type="text"
             value={query}
             onChange={(e) => setQuery(e.target.value)}
@@ -38,6 +46,7 @@ export default function HomePage() {
           <button
             type="submit"
             className="px-5 md:px-8 py-3.5 bg-primary text-white rounded-xl font-bold text-lg hover:bg-primary-dark transition-colors shadow-md cursor-pointer flex items-center gap-2"
+            aria-label="بحث"
           >
             <FiSearch className="w-5 h-5" />
             <span className="hidden sm:inline">بحث</span>
@@ -45,17 +54,17 @@ export default function HomePage() {
         </div>
       </form>
 
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-4 w-full max-w-xl text-center">
+      <div className="grid grid-cols-1 md:grid-cols-3 gap-4 w-full max-w-xl text-center" aria-live="polite">
         <div className="bg-white rounded-xl p-4 shadow-sm border border-slate-100">
-          <p className="text-2xl font-bold text-primary">919,396</p>
+          <p className="text-2xl font-bold text-primary">{total}</p>
           <p className="text-sm text-slate-500">طالب وطالبة</p>
         </div>
         <div className="bg-white rounded-xl p-4 shadow-sm border border-slate-100">
-          <p className="text-2xl font-bold text-green-600">650,909</p>
+          <p className="text-2xl font-bold text-green-600">{passed}</p>
           <p className="text-sm text-slate-500">ناجح دور أول</p>
         </div>
         <div className="bg-white rounded-xl p-4 shadow-sm border border-slate-100">
-          <p className="text-2xl font-bold text-yellow-600">210,511</p>
+          <p className="text-2xl font-bold text-yellow-600">{secondRound}</p>
           <p className="text-sm text-slate-500">دور ثان</p>
         </div>
       </div>

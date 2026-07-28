@@ -7,19 +7,15 @@ export function useStudents() {
   const [students, setStudents] = useState<Student[]>([]);
   const [stats, setStats] = useState<Stats | null>(null);
   const [loading, setLoading] = useState(true);
+  const [studentsLoaded, setStudentsLoaded] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
   useEffect(() => {
     const controller = new AbortController();
 
-    async function load() {
+    async function loadStats() {
       try {
-        const [res1, res2, statsRes] = await Promise.all([
-          axios.get<Student[]>('/data/students-1.json', { signal: controller.signal }),
-          axios.get<Student[]>('/data/students-2.json', { signal: controller.signal }),
-          axios.get<Stats>('/data/stats.json', { signal: controller.signal }),
-        ]);
-        setStudents([...res1.data, ...res2.data]);
+        const statsRes = await axios.get<Stats>('/data/stats.json', { signal: controller.signal });
         setStats(statsRes.data);
       } catch (err) {
         if (!axios.isCancel(err)) {
@@ -30,14 +26,28 @@ export function useStudents() {
       }
     }
 
-    load();
+    loadStats();
     return () => controller.abort();
   }, []);
+
+  const loadStudents = useCallback(async () => {
+    if (studentsLoaded) return;
+    try {
+      const [res1, res2] = await Promise.all([
+        axios.get<Student[]>('/data/students-1.json'),
+        axios.get<Student[]>('/data/students-2.json'),
+      ]);
+      setStudents([...res1.data, ...res2.data]);
+      setStudentsLoaded(true);
+    } catch {
+      setError('حدث خطأ أثناء تحميل بيانات الطلاب');
+    }
+  }, [studentsLoaded]);
 
   const fuse = useMemo(
     () =>
       new Fuse(students, {
-        keys: ['name', 'seat'],
+        keys: ['name'],
         threshold: 0.3,
         includeScore: true,
       }),
@@ -65,5 +75,5 @@ export function useStudents() {
     [seatMap]
   );
 
-  return { students, stats, loading, error, searchByName, searchBySeat };
+  return { students, stats, loading, studentsLoaded, error, searchByName, searchBySeat, loadStudents };
 }

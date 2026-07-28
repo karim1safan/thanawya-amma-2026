@@ -5,9 +5,11 @@ export interface DataContextType {
   students: Student[];
   stats: Stats | null;
   loading: boolean;
+  studentsLoaded: boolean;
   error: string | null;
   searchByName: (query: string) => Student[];
   searchBySeat: (seat: number) => Student | undefined;
+  loadStudents: () => Promise<void>;
 }
 
 export const DataContext = createContext<DataContextType | null>(null);
